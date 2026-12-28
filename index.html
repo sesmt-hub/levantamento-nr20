@@ -64,6 +64,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--az);box-
 .pc .im.has{color:transparent}
 .pc .pn{padding:6px 8px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:4px}
 .pc .pn button{border:0;background:none;color:var(--er);font-size:12.5px;cursor:pointer;padding:0}
+#w_fotos{scroll-margin-top:90px}
+.floc{border:1.5px solid var(--ln);border-left:5px solid var(--am);border-radius:10px;padding:10px 12px 12px;margin-top:12px}
+.floc.fok{border-left-color:var(--vd)}
+.err .floc.falta{border-color:var(--er)}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px}
+.fst{font-size:12.5px;color:var(--mu);text-align:right}
+.fok .fst{color:var(--vd);font-weight:600}
+.floc .ph{margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+button.pc.im{font:inherit;font-size:13px;font-weight:600;border-style:dashed;width:100%;min-height:88px}
+.soma{padding:11px 12px;border-radius:9px;background:#fff6d6;border:1.5px solid var(--am);font-size:14.5px;font-weight:600}
+.soma.sok{background:#e8f5ec;border-color:var(--vd)}
+.soma.err{background:#fdecec;border-color:var(--er);color:var(--er)}
 .sig{border:1.5px solid var(--ln);border-radius:10px;background:#fff;touch-action:none;width:100%;height:170px;display:block}
 .sigb{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--mu)}
 .sigb button{border:0;background:none;color:var(--az);font-weight:600;cursor:pointer}
@@ -544,19 +556,23 @@ const S=[
   {g:[{k:'num',l:'Número (se houver)',pl:'Número',ph:'Ex.: 1000 ou S/N'},{k:'compl',l:'Complemento',ph:'Ex.: Km 12, lote 3'}]},
   {k:'bairro',l:'Bairro'},
   {g:[{k:'cidade',l:'Cidade',r:1},{k:'uf',l:'UF',ty:'select',o:UFS,r:1}]},
-  {g:[{k:'tel',l:'Telefone do posto',ty:'tel'},{k:'email',l:'E-mail do posto',ty:'email'}]},
+  {g:[{k:'tel',l:'Telefone do posto',ty:'tel',r:1,ph:'(00) 0000-0000'},{k:'email',l:'E-mail do posto',ty:'email',r:1,ph:'posto@exemplo.com.br'}]},
   {g:[{k:'gerente',l:'Gerente responsável',r:1},{k:'regional',l:'Regional',ty:'select',o:['Regional 1','Regional 2','Regional 3','Regional 4','Outra']}]},
   {k:'local',l:'Localização do posto',ty:'radio',o:['Área urbana','Rodovia','Área rural']},
-  {k:'horario',l:'Horário de funcionamento',ty:'radio',o:['24 horas','6h às 22h','6h às 23h','7h às 22h','Outro horário'],r:1},
-  {k:'horario_d',l:'Qual horário?',show:['horario','Outro horário'],ph:'Ex.: 5h30 às 23h'},
+  {k:'horario',l:'Horário de funcionamento do posto (pista)',ty:'radio',o:['24 horas','6h às 22h','6h às 23h','7h às 22h','Outro horário'],r:1},
+  {k:'horario_d',l:'Qual horário da pista?',show:['horario','Outro horário'],ph:'Ex.: 5h30 às 23h',r:1},
+  {k:'horario_adm',l:'Horário de funcionamento do administrativo',ty:'radio',o:['7h às 17h','8h às 17h','8h às 18h','Outro horário'],r:1},
+  {k:'horario_adm_d',l:'Qual horário do administrativo?',show:['horario_adm','Outro horário'],ph:'Ex.: 7h30 às 17h30, sábado até 12h',r:1},
   {k:'ativ',l:'Atividades no local (marque todas)',ty:'check',o:['Abastecimento','Troca de óleo','Lavagem de veículos','Loja de conveniência','GNV','Venda de GLP (botijão)','ARLA 32','Restaurante/lanchonete','Borracharia','Calibragem','Venda de galão certificado']},
   {k:'prod',l:'Combustíveis vendidos (marque todos)',ty:'check',o:['Gasolina comum','Gasolina aditivada','Gasolina premium','Etanol','Etanol aditivado','Diesel S10','Diesel S500','GNV']},
   {k:'ativ_o',l:'Outras atividades (se houver)'}]},
- {id:'trab',t:'Quadro de trabalhadores',hint:'Use os botões − e + para informar as quantidades.',f:[
+ {id:'trab',t:'Quadro de trabalhadores',hint:'Use os botões − e + para informar as quantidades. Conte cada trabalhador em uma única função: a soma das funções deve ser igual ao total.',f:[
   {k:'n_total',l:'Total de trabalhadores',ty:'count',r:1},
   {g:[{k:'n_frent',l:'Frentistas',ty:'count'},{k:'n_chefe',l:'Chefes de pista',ty:'count'}]},
   {g:[{k:'n_adm',l:'Administrativo/escritório',ty:'count'},{k:'n_oleo',l:'Troca de óleo / lavador',ty:'count'}]},
   {g:[{k:'n_conv',l:'Loja de conveniência',ty:'count'},{k:'n_men',l:'Menores aprendizes',ty:'count'}]},
+  {g:[{k:'n_outros',l:'Outras funções',ty:'count'},{k:'n_outros_d',l:'Quais outras funções?',ph:'Ex.: 1 gerente, 1 vigia'}]},
+  {k:'soma',ty:'soma',r:1},
   {k:'turnos',l:'Escala / turnos',ty:'check',o:['1 turno','2 turnos','3 turnos','12x36','6x1','5x2','Folguista']},
   {k:'terc',l:'Serviços feitos por empresas terceirizadas (marque todos)',ty:'check',o:['Manutenção de bombas','Limpeza da caixa separadora','Coleta de resíduos/óleo usado','Teste de estanqueidade','Manutenção elétrica','Manutenção de extintores','Dedetização','Limpeza geral','Vigilância','Aferição pelo Inmetro/IPEM']},
   {k:'terc_o',l:'Nome das empresas terceirizadas (se souber)',ty:'area'}]},
@@ -627,14 +643,33 @@ const S=[
   {k:'samu',l:'A cidade tem SAMU (192)?',ty:'radio',o:SIM},
   {k:'viz',l:'O que existe ao redor do posto (até 100 m)?',ty:'check',o:['Residências','Prédios','Escola/creche','Hospital/clínica','Igreja','Comércio','Indústria','Rio/córrego/nascente','Rodovia','Outro posto','Área rural','Terreno vazio']},
   {k:'viz_o',l:'Observações sobre o entorno',ty:'area'}]},
- {id:'fotos',t:'Fotos do posto',hint:'Toque em cada quadro para tirar ou escolher uma foto. As fotos entram no PDF.',f:[
-  {k:'fotos',ty:'photos',o:['Fachada','Área de descarga / bocas dos tanques','Bombas e pista','Caixa separadora','Canaletas','Quadro elétrico','Extintores','Respiros dos tanques','Outra foto 1','Outra foto 2']}]},
+ {id:'fotos',t:'Fotos do posto',hint:'Obrigatório: no mínimo 2 fotos de cada local. Toque em 📷 para adicionar. As fotos entram no PDF.',f:[
+  {k:'fotos',ty:'photos',r:1,o:['Fachada','Área de descarga / bocas dos tanques','Bombas e pista','Caixa separadora','Canaletas','Quadro elétrico','Extintores','Respiros dos tanques','Outras fotos']}]},
  {id:'resp',t:'Responsável pelo preenchimento',f:[
   {g:[{k:'r_nome',l:'Nome',r:1},{k:'r_cargo',l:'Cargo',ty:'select',o:['Gerente','Chefe de escritório','Chefe de pista','Administrativo','Outro'],r:1}]},
   {g:[{k:'r_tel',l:'Telefone/WhatsApp',ty:'tel'},{k:'r_data',l:'Data do preenchimento',ty:'date',r:1}]},
   {k:'obs',l:'Observações gerais',ty:'area'},
   {k:'sig',ty:'sig',l:'Assinatura'}]}
 ];
+
+/* ---------- regras ---------- */
+const FUNCOES=['n_frent','n_chefe','n_adm','n_oleo','n_conv','n_men','n_outros'];
+const FOTO_MIN=2,FOTO_MAX=6,FOTO_LIVRE='Outras fotos';
+const nint=v=>parseInt(v,10)||0;
+const somaFunc=()=>FUNCOES.reduce((a,k)=>a+nint(D[k]),0);
+function dispensa(o){return(o==='Canaletas'&&D.canal==='Não possui')||(o==='Caixa separadora'&&D.cso_n==='0')}
+const fotoMin=o=>o===FOTO_LIVRE||dispensa(o)?0:FOTO_MIN;
+const fotosFalta=f=>f.o.filter(o=>(P[o]||[]).length<fotoMin(o));
+/* devolve a mensagem de erro do campo obrigatório, ou '' se estiver certo */
+function erro(f){
+ if(!f.r||!shown(f))return'';
+ if(f.ty==='soma'){const t=nint(D.n_total),s=somaFunc();return !t?'Informe o total de trabalhadores':s===t?'':s<t?`Falta distribuir ${t-s} trabalhador(es) nas funções`:`As funções têm ${s-t} trabalhador(es) a mais que o total`}
+ if(f.ty==='photos'){const x=fotosFalta(f);return x.length?`Faltam fotos (mínimo ${FOTO_MIN} por local): ${x.join(', ')}`:''}
+ if(!filled(D[f.k]))return f.ty==='radio'?'Escolha uma opção':'Campo obrigatório';
+ if(f.k==='tel'&&String(D.tel).replace(/\D/g,'').length<10)return'Informe o telefone com DDD';
+ if(f.k==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(D.email).trim()))return'Informe um e-mail válido';
+ return''}
+let AoMudar={};
 
 /* ---------- estado ---------- */
 const KEY='nr20_lev_v1';let D={};let P={};let SIG=null;
@@ -669,6 +704,7 @@ function field(f,sec){
   w.append(box,$('span',{class:'msg'},'Escolha uma opção'));return w}
  if(ty==='rows')return rowsField(f);
  if(ty==='count')return countField(f);
+ if(ty==='soma')return somaField(f);
  if(ty==='cep')return cepField(f);
  if(ty==='posto')return postoField(f);
  if(ty==='docs')return docsField(f);
@@ -688,9 +724,9 @@ function postoField(f){
  const lab=()=>{btn.textContent='';btn.append($('span',{},D.posto_man?'Outro posto (fora da lista)':(D.posto||'Toque para escolher o posto')),$('span',{class:'ch'},'▼'));btn.classList.toggle('sel',!!(D.posto||D.posto_man))};
  const open=o=>{box.style.display=o?'':'none';btn.setAttribute('aria-expanded',o);if(o){q.value='';draw();q.focus()}};
  const pick=p=>{const same=p&&!D.posto_man&&D.posto===p.posto;D.posto_man=!p;man.style.display=p?'none':'';
-  if(!same){D.posto=p?p.posto:'';man.value=D.posto;AUTO.forEach(k=>setVal(k,p?p[k]||'':''));['cep','num','compl'].forEach(k=>setVal(k,''))}
+  if(!same){D.posto=p?p.posto:'';man.value=D.posto;AUTO.forEach(k=>setVal(k,p?p[k]||'':''));['cep','num','compl','email'].forEach(k=>setVal(k,''))}
   const falta=p?[['cnpj','CNPJ'],['tel','telefone'],['regional','regional']].filter(([k])=>!p[k]).map(x=>x[1]):[];
-  st.textContent=p?'Dados preenchidos. Confira abaixo e complete o CEP'+(falta.length?', '+falta.join(', '):'')+' e o gerente.':'Digite o nome e os dados do posto.';st.className='cepst ok';
+  st.textContent=p?'Dados preenchidos. Confira abaixo e complete o CEP, o e-mail'+(falta.length?', '+falta.join(', '):'')+' e o gerente.':'Digite o nome e os dados do posto.';st.className='cepst ok';
   w.classList.remove('err');lab();open(false);save();if(!p)man.focus()};
  function draw(){const t=nrm(q.value.trim());ul.innerHTML='';const L=POSTOS.filter(p=>nrm(p.posto+' '+p.cidade+' '+p.uf).includes(t));
   L.forEach(p=>ul.append($('button',{type:'button',class:'pit'+(D.posto===p.posto?' on':''),role:'option',onclick:()=>pick(p)},$('b',{},p.posto),$('small',{},p.cidade+(p.uf?' / '+p.uf:'')))));
@@ -724,6 +760,10 @@ function countField(f){
  inp.oninput=()=>set(inp.value.replace(/\D/g,''));
  const mk=(t,d)=>$('button',{type:'button',class:'cb','aria-label':d>0?'Aumentar':'Diminuir',onclick:()=>set(String((parseInt(inp.value,10)||0)+d))},t);
  w.append($('div',{class:'stp'},mk('−',-1),inp,mk('+',1)),$('span',{class:'msg'},'Campo obrigatório'));return w}
+function somaField(f){
+ const tx=$('div');const w=$('div',{class:'f soma',id:'w_'+f.k,role:'status'},tx);
+ AoMudar.soma=()=>{const e=erro(f),t=nint(D.n_total);tx.textContent=`Soma das funções: ${somaFunc()} de ${t}. `+(e||'Confere com o total.');w.classList.toggle('sok',!e);if(!e)w.classList.remove('err')};
+ return w}
 function rowsField(f){
  const w=$('div',{class:'f rows',id:'w_'+f.k});if(!Array.isArray(D[f.k]))D[f.k]=[];while(D[f.k].length<f.min)D[f.k].push({});
  const list=$('div');
@@ -744,17 +784,27 @@ function docsField(f){
   d.append($('div',{class:'dn'},o),sw,$('div',{class:'dd'},dt));w.append(d)});return w}
 let curPh=null;
 function photosField(f){
- const w=$('div',{class:'f',id:'w_'+f.k});const g=$('div',{class:'ph'});
- f.o.forEach(o=>{const im=$('div',{class:'im'},'📷 Tocar para adicionar');const rm=$('button',{type:'button'},'remover');rm.style.display='none';
-  const set=u=>{if(u){im.style.backgroundImage=`url(${u})`;im.classList.add('has');rm.style.display=''}else{im.style.backgroundImage='';im.classList.remove('has');rm.style.display='none'}};
-  im.onclick=()=>{curPh={o,set};document.getElementById('pick').value='';document.getElementById('pick').click()};
-  rm.onclick=()=>{delete P[o];iput('ph:'+o,null);set(null);prog()};
-  iget('ph:'+o).then(u=>{if(u){P[o]=u;set(u);prog()}});
-  g.append($('div',{class:'pc'},im,$('div',{class:'pn'},$('span',{},o),rm)))});
- w.append(g);return w}
+ const w=$('div',{class:'f',id:'w_'+f.k});const upd=[];
+ f.o.forEach(o=>{const g=$('div',{class:'ph'});const st=$('span',{class:'fst'});const card=$('div',{class:'floc'},$('div',{class:'fh'},$('b',{},o),st),g);
+  const grava=()=>{const L=P[o]||[];if(!L.length)delete P[o];iput('ph:'+o,L.length?L:null);draw();prog()};
+  const add=u=>{(P[o]=P[o]||[]).push(u);grava()};
+  function draw(){g.innerHTML='';const L=P[o]||[];
+   L.forEach((u,i)=>{const im=$('div',{class:'im has',role:'img','aria-label':o+' '+(i+1)});im.style.backgroundImage=`url(${u})`;
+    g.append($('div',{class:'pc'},im,$('div',{class:'pn'},$('span',{},'Foto '+(i+1)),$('button',{type:'button',onclick:()=>{L.splice(i,1);grava()}},'remover'))))});
+   const vazios=Math.max(L.length<FOTO_MAX?1:0,fotoMin(o)-L.length);
+   for(let i=0;i<vazios;i++)g.append($('button',{type:'button',class:'pc im',onclick:()=>{curPh={add};const p=document.getElementById('pick');p.value='';p.click()}},'📷 Adicionar foto '+(L.length+i+1)))}
+  let ant=null;
+  upd.push(()=>{const n=(P[o]||[]).length,m=fotoMin(o);if(m!==ant){ant=m;draw()}
+   st.textContent=m?`${n} de ${m} obrigatórias`:dispensa(o)?'Dispensada: o posto não possui':'Opcional';card.classList.toggle('fok',n>=m&&(m>0||n>0));card.classList.toggle('falta',n<m)});
+  /* aceita também as fotos salvas pela versão anterior (uma por local) */
+  const chaves=o===FOTO_LIVRE?[o,'Outra foto 1','Outra foto 2']:[o];
+  Promise.all(chaves.map(k=>iget('ph:'+k))).then(r=>{const L=r.flat().filter(Boolean);if(!L.length)return;P[o]=L.concat(P[o]||[]);chaves.slice(1).forEach(k=>iput('ph:'+k,null));grava()});
+  w.append(card)});
+ AoMudar.fotos=()=>{upd.forEach(u=>u());if(!erro(f))w.classList.remove('err')};
+ w.append($('span',{class:'msg'}));return w}
 document.getElementById('pick').onchange=e=>{const fl=e.target.files[0];if(!fl||!curPh)return;const c=curPh;
  const img=new Image();const u=URL.createObjectURL(fl);img.onload=()=>{const M=1280;let W=img.naturalWidth,H=img.naturalHeight;const s=Math.min(1,M/Math.max(W,H));W=Math.round(W*s);H=Math.round(H*s);
-  const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').drawImage(img,0,0,W,H);const d=cv.toDataURL('image/jpeg',.72);URL.revokeObjectURL(u);P[c.o]=d;iput('ph:'+c.o,d);c.set(d);prog();toast('Foto adicionada')};
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').drawImage(img,0,0,W,H);const d=cv.toDataURL('image/jpeg',.72);URL.revokeObjectURL(u);c.add(d);toast('Foto adicionada')};
  img.onerror=()=>toast('Não foi possível abrir essa imagem');img.src=u};
 function sigField(f){
  const w=$('div',{class:'f',id:'w_sig'},$('div',{class:'lb'},f.l));const cv=$('canvas',{class:'sig'});const ctx=cv.getContext('2d');let drawing=false,dirty=false;
@@ -768,6 +818,7 @@ function sigField(f){
  iget('sig').then(s=>{SIG=s;fit()});
  w._fit=fit;window.addEventListener('resize',fit);return w}
 function build(){
+ AoMudar={};
  const F=document.getElementById('form');F.innerHTML='';
  S.forEach((s,i)=>{const det=$('details',{class:'sec',id:'s_'+s.id});
   det.append($('summary',{},$('span',{class:'num'},$('span',{},String(i+1))),s.t,$('span',{class:'st',id:'st_'+s.id}),$('span',{class:'ch'},'▼')));
@@ -779,14 +830,14 @@ function build(){
 function vis(){document.querySelectorAll('[data-show]').forEach(w=>{const[k,v]=JSON.parse(w.dataset.show);w.style.display=D[k]===v?'':'none'})}
 function filled(v){if(v==null)return false;if(Array.isArray(v))return v.length>0&&v.some(x=>typeof x!=='object'||Object.values(x).some(y=>y));if(typeof v==='object')return Object.values(v).some(x=>x&&x.on);return String(v).trim()!==''}
 function shown(f){return !f.show||D[f.show[0]]===f.show[1]}
-function prog(){let tot=0,ok=0;
- S.forEach(s=>{let st=0,so=0;flat(s.f).forEach(f=>{if(!shown(f)||f.ty==='sig')return;let has=f.ty==='photos'?f.o.some(o=>P[o]):filled(D[f.k]);st++;if(has)so++});
+function prog(){let tot=0,ok=0;Object.values(AoMudar).forEach(u=>u());
+ S.forEach(s=>{let st=0,so=0;flat(s.f).forEach(f=>{if(!shown(f)||f.ty==='sig'||f.ty==='soma')return;let has=f.ty==='photos'?!erro(f):filled(D[f.k]);st++;if(has)so++});
   const el=document.getElementById('st_'+s.id);if(el)el.textContent=st?`${so}/${st}`:'';
-  const reqOk=flat(s.f).filter(f=>f.r&&shown(f)).every(f=>filled(D[f.k]));const sec=document.getElementById('s_'+s.id);if(sec)sec.classList.toggle('ok',so>0&&reqOk&&so/st>=.6);tot+=st;ok+=so});
+  const reqOk=flat(s.f).every(f=>!erro(f));const sec=document.getElementById('s_'+s.id);if(sec)sec.classList.toggle('ok',so>0&&reqOk&&so/st>=.6);tot+=st;ok+=so});
  document.getElementById('pbar').style.width=(tot?ok/tot*100:0)+'%'}
 function validate(){let first=null;
- S.forEach(s=>flat(s.f).forEach(f=>{if(!f.r||!shown(f))return;const w=document.getElementById('w_'+f.k);if(!filled(D[f.k])){w&&w.classList.add('err');if(!first)first={s,w}}else w&&w.classList.remove('err')}));
- if(first){const d=document.getElementById('s_'+first.s.id);d.open=true;setTimeout(()=>first.w.scrollIntoView({behavior:'smooth',block:'center'}),60);toast('Preencha os campos obrigatórios marcados em vermelho');return false}return true}
+ S.forEach(s=>flat(s.f).forEach(f=>{if(!f.r||!shown(f))return;const w=document.getElementById('w_'+f.k),e=erro(f);if(!w)return;w.classList.toggle('err',!!e);if(e){const m=w.querySelector(':scope>.msg');if(m)m.textContent=e;if(!first)first={s,w,f,e}}}));
+ if(first){const d=document.getElementById('s_'+first.s.id);d.open=true;setTimeout(()=>first.w.scrollIntoView({behavior:'smooth',block:first.f.ty==='photos'?'start':'center'}),60);toast(first.f.ty==='photos'?`Faltam fotos: mínimo de ${FOTO_MIN} por local`:first.f.ty==='soma'?first.e:'Preencha os campos obrigatórios marcados em vermelho');return false}return true}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2800)}
 function modal(t,p,btns){document.getElementById('mt').textContent=t;document.getElementById('mp').textContent=p;const b=document.getElementById('mb');b.innerHTML='';btns.forEach(([l,c,fn])=>b.append($('button',{class:'btn '+c,onclick:()=>{document.getElementById('modal').classList.remove('on');fn&&fn()}},l)));document.getElementById('modal').classList.add('on')}
 
@@ -813,7 +864,7 @@ function makePDF(){
   head(s.t,i+1);let kvr=[];
   const flush=()=>{if(kvr.length){kv(kvr);kvr=[]}};
   flat(s.f).forEach(f=>{
-   if(!shown(f))return;
+   if(!shown(f)||f.ty==='soma')return;
    if(f.ty==='rows'){flush();const cs=f.cols.filter(c=>!c.join);
     const rs=(D[f.k]||[]).filter(r=>Object.values(r).some(x=>x)).map(r=>cs.map(c=>{let v=c.ty==='date'?fmtD(r[c.k]):(r[c.k]||'—');const js=f.cols.filter(j=>j.join===c.k&&r[j.k]);if(js.length)v='Comp. 1: '+v+'\n'+js.map(j=>j.jl+': '+r[j.k]).join('\n');return v}));
     tbl(cs.map(c=>c.l),rs);return}
@@ -830,12 +881,12 @@ function makePDF(){
  kv([['Nome',D.r_nome||'—'],['Cargo',D.r_cargo||'—'],['Telefone/WhatsApp',D.r_tel||'—'],['Data do preenchimento',fmtD(D.r_data)||'—'],['Observações gerais',D.obs||'—']]);
  if(SIG){if(y>245){doc.addPage();y=16}try{doc.setTextColor(...AZE);doc.setFontSize(9);doc.text('Assinatura:',M,y+5);const sp=doc.getImageProperties(SIG);const sh=Math.min(26,60*sp.height/sp.width),sw=sh*sp.width/sp.height;doc.addImage(SIG,'PNG',M+22,y,sw,sh);doc.setDrawColor(150);doc.line(M+22,y+sh,M+22+sw,y+sh);y+=sh+4}catch(e){}}
  // fotos
- const fs=S.find(s=>s.id==='fotos').f[0].o.filter(o=>P[o]);
+ const fs=S.find(s=>s.id==='fotos').f[0].o.flatMap(o=>(P[o]||[]).map((u,i)=>({u,t:`${o} - foto ${i+1}`})));
  if(fs.length){doc.addPage();y=16;head('Fotos do posto',S.findIndex(s=>s.id==='fotos')+1);
   const cw=(W-2*M-6)/2;let col=0,rowH=0;
-  fs.forEach(o=>{const pr=doc.getImageProperties(P[o]);let iw=cw,ih=cw*pr.height/pr.width;if(ih>78){ih=78;iw=ih*pr.width/pr.height}
+  fs.forEach(({u,t})=>{const pr=doc.getImageProperties(u);let iw=cw,ih=cw*pr.height/pr.width;if(ih>78){ih=78;iw=ih*pr.width/pr.height}
    if(col===0&&y+ih+8>285){doc.addPage();y=16}
-   const x=M+col*(cw+6)+(cw-iw)/2;doc.addImage(P[o],'JPEG',x,y,iw,ih);doc.setTextColor(...AZE);doc.setFontSize(8.6);doc.setFont('helvetica','bold');doc.text(o,M+col*(cw+6)+cw/2,y+ih+4,{align:'center'});
+   const x=M+col*(cw+6)+(cw-iw)/2;doc.addImage(u,'JPEG',x,y,iw,ih);doc.setTextColor(...AZE);doc.setFontSize(8.6);doc.setFont('helvetica','bold');doc.text(t,M+col*(cw+6)+cw/2,y+ih+4,{align:'center'});
    rowH=Math.max(rowH,ih);if(col===1){y+=rowH+9;col=0;rowH=0}else col=1});
  }
  // rodapé
