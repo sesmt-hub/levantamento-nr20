@@ -16,7 +16,7 @@ header{position:sticky;top:0;z-index:20;background:var(--az);color:#fff;box-shad
 .hd .t small{display:block;font-weight:400;opacity:.85;font-size:12px}
 .pb{height:5px;background:rgba(255,255,255,.25)}
 .pb i{display:block;height:100%;width:0;background:var(--am);transition:width .3s}
-main{max-width:820px;margin:0 auto;padding:14px 12px 120px}
+main{max-width:820px;margin:0 auto;padding:14px 12px 160px}
 .intro{background:#fff;border-left:5px solid var(--am);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14.5px;color:var(--mu)}
 .intro b{color:var(--tx)}
 details.sec{background:#fff;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
@@ -84,14 +84,16 @@ button.pc.im{font:inherit;font-size:13px;font-weight:600;border-style:dashed;wid
 .btn{flex:1;border:0;border-radius:11px;padding:14px 10px;font:inherit;font-weight:700;cursor:pointer}
 .b1{background:var(--vd);color:#fff}
 .b2{background:#e8eef5;color:var(--azE);flex:0 0 auto;padding:14px 16px}
+.envio{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff6d6;border:1.5px solid var(--am);color:var(--tx)}
+.envb{font-size:13px;text-align:center;margin-top:7px;color:var(--azE)}
 .saved{font-size:12px;color:var(--mu);text-align:center;margin-top:4px}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--azE);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:var(--azE);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 .modal{position:fixed;inset:0;background:rgba(11,27,77,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.on{display:flex}
 .mbox{background:#fff;border-radius:14px;max-width:440px;width:100%;padding:20px}
 .mbox h3{margin:0 0 8px;color:var(--azE)}
-.mbox p{margin:6px 0 14px;color:var(--mu);font-size:14.5px}
+.mbox p{overflow-wrap:anywhere;margin:6px 0 14px;color:var(--mu);font-size:14.5px}
 .mbox .btn{width:100%;margin-top:8px}
 .stp{display:flex;align-items:center;gap:8px}
 .stp .cb{width:48px;height:46px;border-radius:10px;border:1.5px solid var(--az);background:#eef5fc;color:var(--az);font-size:24px;font-weight:700;cursor:pointer;flex:none}
@@ -117,14 +119,13 @@ button.pc.im{font:inherit;font-size:13px;font-weight:600;border-style:dashed;wid
  <div class="pb"><i id="pbar"></i></div>
 </header>
 <main>
- <div class="intro"><b>Como preencher:</b> abra cada parte e responda o que souber. As respostas ficam salvas neste aparelho, então dá para parar e continuar depois. Campos com <span style="color:var(--er)">*</span> são obrigatórios. No final, toque em <b>Gerar PDF e enviar</b> e mande o arquivo para o SESMT.</div>
+ <div class="intro"><b>Como preencher:</b> abra cada parte e responda o que souber. As respostas ficam salvas neste aparelho, então dá para parar e continuar depois. Campos com <span style="color:var(--er)">*</span> são obrigatórios. No final, toque em <b>Salvar em PDF</b>.<div class="envio">O PDF deverá ser enviado <b>EXCLUSIVAMENTE VIA E-MAIL</b>: <b>sesmt@redehg.com.br</b></div></div>
  <div id="form"></div>
  <button class="danger" id="clr">Apagar todas as respostas deste aparelho</button>
 </main>
 <div class="bar"><div class="in">
- <button class="btn b2" id="dl" title="Baixar o PDF">⬇ PDF</button>
- <button class="btn b1" id="send">Gerar PDF e enviar</button>
-</div><div class="saved" id="saved">As respostas são salvas automaticamente neste aparelho</div></div>
+ <button class="btn b1" id="salvar">⬇ Salvar em PDF</button>
+</div><div class="envb">Enviar <b>EXCLUSIVAMENTE VIA E-MAIL</b>: <b>sesmt@redehg.com.br</b></div><div class="saved" id="saved">As respostas são salvas automaticamente neste aparelho</div></div>
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="mbox"><h3 id="mt"></h3><p id="mp"></p><div id="mb"></div></div></div>
 <input type="file" id="pick" accept="image/*" capture="environment" hidden>
@@ -894,16 +895,13 @@ function makePDF(){
  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(93,107,122);doc.setFont('helvetica','normal');doc.text(`SESMT Rede HG - Levantamento NR-20 - ${posto}`,M,292);doc.text(`Página ${i} de ${n}`,W-M,292,{align:'right'})}
  return doc}
 function fname(){const p=(D.posto||'Posto').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');return `Levantamento_NR20_${p}_${(D.r_data||new Date().toISOString().slice(0,10)).replace(/-/g,'')}.pdf`}
-async function go(share){
+function salvar(){
  if(!validate())return;
  let doc;try{doc=makePDF()}catch(e){console.error(e);modal('Erro ao gerar o PDF','Tente novamente. Se continuar, avise o SESMT.',[['Fechar','b2']]);return}
- const blob=doc.output('blob');const fn=fname();const file=new File([blob],fn,{type:'application/pdf'});
- if(share&&navigator.canShare&&navigator.canShare({files:[file]})){
-  try{await navigator.share({files:[file],title:'Levantamento NR-20 · '+(D.posto||''),text:'Levantamento para o Prontuário NR-20 do '+(D.posto||'posto')});toast('Arquivo enviado');return}catch(e){if(e&&e.name==='AbortError')return}}
+ const blob=doc.output('blob');const fn=fname();
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
- if(share)modal('PDF baixado',`O arquivo "${fn}" foi salvo na pasta de downloads. Envie esse arquivo para o SESMT pelo WhatsApp ou por e-mail.`,[['Entendi','b1']]);else toast('PDF baixado: '+fn)}
-document.getElementById('send').onclick=()=>go(true);
-document.getElementById('dl').onclick=()=>go(false);
+ modal('PDF salvo',`O arquivo "${fn}" foi salvo na pasta de downloads. Deverá ser enviado EXCLUSIVAMENTE VIA E-MAIL: sesmt@redehg.com.br`,[['Entendi','b1']])}
+document.getElementById('salvar').onclick=salvar;
 document.getElementById('clr').onclick=()=>modal('Apagar respostas?','Isso apaga todas as respostas, fotos e a assinatura salvas neste aparelho. Não dá para desfazer.',[['Sim, apagar tudo','b1',()=>{localStorage.removeItem(KEY);D={};P={};SIG=null;if(db){try{db.transaction('b','readwrite').objectStore('b').clear()}catch(e){}}build();toast('Respostas apagadas')}],['Cancelar','b2']]);
 window.__nr20={D,makePDF,S,get P(){return P},get SIG(){return SIG}};
 idb().then(build);
