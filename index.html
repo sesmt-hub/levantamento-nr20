@@ -568,10 +568,11 @@ const S=[
   {k:'ativ_o',l:'Outras atividades (se houver)'}]},
  {id:'trab',t:'Quadro de trabalhadores',hint:'Use os botões − e + para informar as quantidades. Conte cada trabalhador em uma única função: a soma das funções deve ser igual ao total.',f:[
   {k:'n_total',l:'Total de trabalhadores',ty:'count',r:1},
-  {g:[{k:'n_frent',l:'Frentistas',ty:'count'},{k:'n_chefe',l:'Chefes de pista',ty:'count'}]},
-  {g:[{k:'n_adm',l:'Administrativo/escritório',ty:'count'},{k:'n_oleo',l:'Troca de óleo / lavador',ty:'count'}]},
-  {g:[{k:'n_conv',l:'Loja de conveniência',ty:'count'},{k:'n_men',l:'Menores aprendizes',ty:'count'}]},
-  {g:[{k:'n_outros',l:'Outras funções',ty:'count'},{k:'n_outros_d',l:'Quais outras funções?',ph:'Ex.: 1 gerente, 1 vigia'}]},
+  {g:[{k:'n_ger',l:'Gerente',ty:'count'},{k:'n_adm',l:'Administrativo/escritório',ty:'count'}]},
+  {g:[{k:'n_chefe',l:'Chefes de pista',ty:'count'},{k:'n_frent',l:'Frentistas',ty:'count'}]},
+  {g:[{k:'n_frcx',l:'Frentista caixa',ty:'count'},{k:'n_caixa',l:'Caixa',ty:'count'}]},
+  {g:[{k:'n_oleo',l:'Chefe de lavador / lavador',ty:'count'},{k:'n_men',l:'Menores aprendizes',ty:'count'}]},
+  {g:[{k:'n_outros',l:'Outras funções',ty:'count'},{k:'n_outros_d',l:'Quais outras funções?',ph:'Ex.: 1 vigia, 1 trocador de óleo'}]},
   {k:'soma',ty:'soma',r:1},
   {k:'turnos',l:'Escala / turnos',ty:'check',o:['1 turno','2 turnos','3 turnos','12x36','6x1','5x2','Folguista']},
   {k:'terc',l:'Serviços feitos por empresas terceirizadas (marque todos)',ty:'check',o:['Manutenção de bombas','Limpeza da caixa separadora','Coleta de resíduos/óleo usado','Teste de estanqueidade','Manutenção elétrica','Manutenção de extintores','Dedetização','Limpeza geral','Vigilância','Aferição pelo Inmetro/IPEM']},
@@ -653,7 +654,7 @@ const S=[
 ];
 
 /* ---------- regras ---------- */
-const FUNCOES=['n_frent','n_chefe','n_adm','n_oleo','n_conv','n_men','n_outros'];
+const FUNCOES=['n_ger','n_adm','n_chefe','n_frent','n_frcx','n_caixa','n_oleo','n_men','n_outros'];
 const FOTO_MIN=2,FOTO_MAX=6,FOTO_LIVRE='Outras fotos';
 const nint=v=>parseInt(v,10)||0;
 const somaFunc=()=>FUNCOES.reduce((a,k)=>a+nint(D[k]),0);
